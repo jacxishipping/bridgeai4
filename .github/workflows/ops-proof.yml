@@ -17,7 +17,7 @@ permissions:
 jobs:
   multi-worker-redis-soak:
     name: Multi-Worker + Redis + PostgreSQL 18 Load Soak
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     services:
       postgres:
         image: postgres:18
@@ -111,7 +111,7 @@ jobs:
 
   quarterly-postgres-restore-proof:
     name: Quarterly PostgreSQL Restore & PITR Proof
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     services:
       postgres:
         image: postgres:18
