@@ -2,7 +2,7 @@ name: CI
 on: [push, pull_request]
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -33,7 +33,7 @@ jobs:
     # migrations must produce the same schema there as on SQLite.
     # Runs on every push; the postgres:18 service is the only PG server
     # the repo can reach (no local Postgres exists in the dev VM).
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     services:
       postgres:
         image: postgres:18
@@ -82,7 +82,7 @@ jobs:
     # with the standard library only — no package install, so this job
     # stays green/red even when the full dependency install is broken.
     name: Deployment config checks (stdlib only)
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -99,7 +99,7 @@ jobs:
           retention-days: 30
 
   macos-agent:
-    runs-on: macos-latest
+    runs-on: runcloud-macos-arm64
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -167,7 +167,7 @@ jobs:
           retention-days: 14
 
   dashboard:
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     defaults:
       run:
         working-directory: apps/dashboard
@@ -224,7 +224,7 @@ jobs:
           retention-days: 30
 
   release-1-staging-and-webrtc-gate:
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -266,7 +266,7 @@ jobs:
 
   security-and-supply-chain:
     name: Security, SBOM & Supply-Chain Gate (Release 2)
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
